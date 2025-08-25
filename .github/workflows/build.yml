@@ -24,13 +24,14 @@ jobs:
   build:
     uses: crazy-max/.github/.github/workflows/bake-distribute-mp.yml@0acc187b016a2946786f201397bbcfb2c530ffc7
     permissions:
-      # same as global permissions
       contents: read
+      packages: write
     with:
+      login-registry: ghcr.io
       target: image-all
       push: ${{ github.event_name != 'pull_request' }}
       set-meta-labels: true
-      meta-image: anonaddy/anonaddy
+      meta-image: ghcr.io/nielscil/anonaddy
       meta-tags: |
         type=match,pattern=(.*)-r,group=1
         type=ref,event=pr
@@ -38,7 +39,7 @@ jobs:
       meta-labels: |
         org.opencontainers.image.title=addy.io
         org.opencontainers.image.description=Anonymous Email Forwarding
-        org.opencontainers.image.vendor=CrazyMax
+        org.opencontainers.image.vendor=nielscil
     secrets:
-      login-username: ${{ secrets.DOCKER_USERNAME }}
-      login-password: ${{ secrets.DOCKER_PASSWORD }}
+      login-username: ${{ github.actor }}
+      login-password: ${{ secrets.GITHUB_TOKEN }}
